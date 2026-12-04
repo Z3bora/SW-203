@@ -1,14 +1,23 @@
-"""Controller & Flask blueprint for semester schedule creation, plan updates, and conflicts."""
+"""Controller & Flask blueprint for the schedule builder (conflicts, plan updates) and PDF export.
+
+Export (FR-14, UC-14) pages:
+- /schedule/export      shows the chosen sections and the "Download PDF" button
+- /schedule/export/pdf  sends the PDF file
+The chosen sections come in the address, for example /schedule/export?section=101&section=108.
+"""
 
 import logging
+from datetime import datetime
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from flask import Blueprint, current_app, render_template, request, session
+from flask import Blueprint, Response, current_app, render_template, request, session
 
+from controllers.auth import get_signed_in_user, permission_required
 from controllers.current_student import current_student_id
-from models.conflict_detector import ConflictDetector, ConflictReport, SectionSlot
+from models.slot_conflict_detector import ConflictDetector, ConflictReport, SectionSlot
 from models.course_model import CourseModel, SectionDetails, Term
 from models.csv_store import DataSourceError
+from models.schedule_export_model import ScheduleExportError, ScheduleExportModel, make_schedule_pdf
 from models.schedule_model import DraftSchedule, PlanUpdateResult, ScheduleSection
 
 logger = logging.getLogger(__name__)
@@ -298,30 +307,12 @@ def _render_builder(terms: List[Term], status: int = 200, **context: Any) -> Tup
         retry_url=request.full_path,
     )
     return page, status
-"""Export Schedule Plan as PDF (FR-14, UC-14).
-
-Pages:
-- /schedule/export      shows the chosen sections and the "Download PDF" button
-- /schedule/export/pdf  sends the PDF file
-
-The chosen sections come in the address, for example /schedule/export?section=101&section=108.
-"""
-import logging
-from datetime import datetime
-
-from flask import Blueprint, Response, current_app, render_template, request
-
-from controllers.auth import get_signed_in_user, permission_required
-from models.course_model import CourseModel
-from models.csv_store import DataSourceError
-from models.schedule_export_model import ScheduleExportError, ScheduleExportModel, make_schedule_pdf
-
-logger = logging.getLogger(__name__)
-
-schedule_bp = Blueprint("schedule", __name__, url_prefix="/schedule")
 
 
-@schedule_bp.route("/export")
+# ================= Export Schedule Plan as PDF (FR-14) =================
+
+
+@schedule_bp.route("/schedule/export")
 @permission_required("schedule", "export")
 def show_export_page():
     data_dir = current_app.config["DATA_DIR"]
@@ -351,7 +342,7 @@ def show_export_page():
     )
 
 
-@schedule_bp.route("/export/pdf")
+@schedule_bp.route("/schedule/export/pdf")
 @permission_required("schedule", "export")
 def download_schedule_pdf():
     student = get_signed_in_user()

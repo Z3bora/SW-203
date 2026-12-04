@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Callable, List, Optional, Tuple
 
-from models.conflict_detector import ConflictDetector, ConflictDetail, SectionSlot
+from models.slot_conflict_detector import ConflictDetector, ConflictDetail, SectionSlot
 from models.course_model import MeetingTime
 
 PLANNING_NOTICE = (
