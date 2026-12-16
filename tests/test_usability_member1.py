@@ -274,3 +274,11 @@ def test_form_fields_never_get_wider_than_a_phone_screen() -> None:
 def test_progress_bar_has_a_name_for_screen_readers(pages) -> None:
     # Found in this usability check: the <progress> bar on /degree-progress had no name.
     assert 'aria-label="Degree progress: 63.6% complete"' in pages["degree: audit"][1]
+
+
+def test_link_buttons_are_44_px_in_total_with_centred_text() -> None:
+    # Found in the Phase 5 screenshots: an <a class="button"> added its padding to min-height
+    # (64 px high, text at the top), e.g. "Export audit as PDF" and "Retry".
+    rule = css_rule(".button")
+    assert "box-sizing: border-box" in rule
+    assert "align-items: center" in rule

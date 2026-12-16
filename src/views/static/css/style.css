@@ -63,7 +63,10 @@ body {
 }
 
 .button {
-  display: inline-block;
+  display: inline-flex; /* a link styled as a button: text centred, 44 px high in total */
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   min-height: 44px;
   padding: 10px 18px;
   border: 0;
