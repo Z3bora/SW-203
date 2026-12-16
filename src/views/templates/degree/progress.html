@@ -59,7 +59,8 @@
         {{ audit.counted_credits }} of {{ audit.total_credits }} credits,
         {{ audit.remaining_credits }} credits remaining.
       </p>
-      <progress max="{{ audit.total_credits }}" value="{{ audit.counted_credits }}">
+      <progress max="{{ audit.total_credits }}" value="{{ audit.counted_credits }}"
+                aria-label="Degree progress: {{ audit.percent_complete }}% complete">
         {{ audit.percent_complete }}%
       </progress>
       <p class="message message-notice" role="note">
