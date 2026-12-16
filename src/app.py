@@ -13,6 +13,7 @@ import config
 from controllers.access_controller import access_bp
 from controllers.auth_controller import auth_bp
 from controllers.course_controller import course_bp
+from controllers.degree_audit_controller import degree_bp
 from controllers.gpa_controller import gpa_bp
 from controllers.home_controller import home_bp
 from controllers.prerequisite_controller import prerequisites_bp
@@ -47,6 +48,7 @@ def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
     app.register_blueprint(access_bp)
     app.register_blueprint(term_bp)
     app.register_blueprint(schedule_manage_bp)
+    app.register_blueprint(degree_bp)
     return app
 
 
