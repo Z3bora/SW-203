@@ -30,6 +30,10 @@ def get_server_time() -> datetime:
 @degree_bp.route("/degree-progress")
 @permission_required("degree_audit", "view")
 def show_progress() -> Tuple[str, int]:
+    """FR-16: show the signed-in student's degree audit.
+
+    401 and 403 come from permission_required; 500 with Retry on a data failure.
+    """
     try:
         audit = _audit_of_signed_in_student()
     except DataSourceError:
@@ -41,6 +45,10 @@ def show_progress() -> Tuple[str, int]:
 @degree_bp.route("/degree-progress/pdf")
 @permission_required("degree_audit", "view")
 def download_pdf() -> Union[Response, Tuple[str, int]]:
+    """FR-16: download the signed-in student's audit as a PDF.
+
+    400 when no program is recorded; 500 with Retry on a data failure.
+    """
     try:
         audit = _audit_of_signed_in_student()
     except DataSourceError:

@@ -57,6 +57,7 @@ NO_HISTORY_NOTICE = (
 
 @dataclass(frozen=True)
 class AuditCourse:
+    """One course row of the audit: its status and its best grade (None if never taken)."""
     course_id: int
     code: str
     name: str
@@ -67,6 +68,10 @@ class AuditCourse:
 
 @dataclass(frozen=True)
 class GroupProgress:
+    """Progress in one requirement group (Core, General Education or Elective).
+
+    Completed credits above the required credits are shown but not counted.
+    """
     name: str
     required_credits: int
     completed_credits: int  # all completed credits in the group
@@ -77,17 +82,23 @@ class GroupProgress:
 
     @property
     def remaining_credits(self) -> int:
+        """Credits still needed in this group (never below zero)."""
         return self.required_credits - self.counted_credits
 
 
 @dataclass(frozen=True)
 class AdvisorContact:
+    """The student's advisor; shown on the audit and when no program is recorded (UC-16 2a)."""
     name: str
     email: str
 
 
 @dataclass(frozen=True)
 class DegreeAudit:
+    """The result of one degree audit (FR-16).
+
+    When no program is recorded, message says so and groups is empty.
+    """
     record_updated_at: datetime
     record_is_stale: bool
     advisor: Optional[AdvisorContact] = None
@@ -101,22 +112,27 @@ class DegreeAudit:
 
     @property
     def has_program(self) -> bool:
+        """True when a program was found, so groups hold an audit."""
         return self.program_name is not None
 
     @property
     def total_credits(self) -> int:
+        """Credits the program requires: the sum of the group requirements."""
         return sum(group.required_credits for group in self.groups)
 
     @property
     def counted_credits(self) -> int:
+        """Completed credits that count toward the program, capped per group."""
         return sum(group.counted_credits for group in self.groups)
 
     @property
     def remaining_credits(self) -> int:
+        """Credits still needed for the whole program."""
         return self.total_credits - self.counted_credits
 
     @property
     def percent_complete(self) -> Decimal:
+        """Counted credits as a percent of the total, rounded half-up to 0.1."""
         return percent_of(self.counted_credits, self.total_credits)
 
 
@@ -128,6 +144,7 @@ def percent_of(part: int, total: int) -> Decimal:
 
 
 def is_passed(grade: Optional[str]) -> bool:
+    """True when the grade is D or better, the passing grade the team chose for the audit."""
     return grade is not None and meets_minimum(grade, PASSING_GRADE)
 
 
@@ -135,6 +152,7 @@ class DegreeAuditModel:
     """Builds the degree audit of one student from the program, history and saved schedules."""
 
     def __init__(self, data_dir: str) -> None:
+        """Use the files in data_dir through the program, course and history models."""
         self._data_dir = data_dir
         self._programs = ProgramModel(data_dir)
         self._courses = CourseModel(data_dir)
@@ -144,6 +162,12 @@ class DegreeAuditModel:
         self._users = UserModel(data_dir)
 
     def audit(self, student_id: int, now: datetime) -> DegreeAudit:
+        """Build the degree audit of one student.
+
+        now is the server time: the record is stale when it is more than 24 hours
+        older (UC-16 2b). Raises DataSourceError when a needed file is missing or
+        damaged, so a partial audit is never shown (GR-1).
+        """
         updated_at = self._record_updated_at()
         is_stale = now - updated_at > STALE_AFTER
         enrollment = self._programs.find_student_program(student_id)

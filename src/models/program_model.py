@@ -34,17 +34,20 @@ CATEGORY_NAMES: Mapping[str, str] = MappingProxyType(
 
 @dataclass(frozen=True)
 class RequirementGroup:
+    """One requirement group of a program: category, required credits and courses."""
     category: str
     required_credits: int
     course_ids: Tuple[int, ...]  # the courses that count toward this group
 
     @property
     def name(self) -> str:
+        """Display name of the category, for example General Education."""
         return CATEGORY_NAMES[self.category]
 
 
 @dataclass(frozen=True)
 class Program:
+    """A degree program with its requirement groups."""
     program_id: int
     code: str
     name: str
@@ -52,18 +55,25 @@ class Program:
 
     @property
     def total_credits(self) -> int:
+        """Credits the program requires in total."""
         return sum(group.required_credits for group in self.groups)
 
 
 @dataclass(frozen=True)
 class StudentProgram:
+    """The program and advisor recorded for a student in student_programs.csv."""
     student_id: int
     program_id: Optional[int]  # None when no program is recorded
     advisor_id: Optional[int]  # None when no advisor is recorded
 
 
 class ProgramModel:
+    """Reads programs and their requirement groups. Read-only (GR-3).
+
+    Raises DataSourceError for damaged or inconsistent rows.
+    """
     def __init__(self, data_dir: str) -> None:
+        """Use the program files in data_dir."""
         self._data_dir = data_dir
 
     def find_student_program(self, student_id: int) -> Optional[StudentProgram]:

@@ -29,6 +29,10 @@ INCOMPLETE_RULE_NOTICE = (
 
 @dataclass(frozen=True)
 class PrerequisiteCheck:
+    """The result for one prerequisite: minimum grade, best grade, and whether it is met.
+
+    met is None when it cannot be determined, for example when no history is recorded.
+    """
     course_id: int
     code: Optional[str]  # None when the course is missing from the catalog
     name: Optional[str]
@@ -39,6 +43,7 @@ class PrerequisiteCheck:
 
 @dataclass(frozen=True)
 class PrerequisiteResult:
+    """The prerequisite status of one course for one student (FR-02), with a data notice if any."""
     course_code: str
     course_name: str
     status: str
@@ -47,11 +52,17 @@ class PrerequisiteResult:
 
     @property
     def unmet(self) -> Tuple[PrerequisiteCheck, ...]:
+        """The prerequisites the student has not met."""
         return tuple(check for check in self.checks if check.met is False)
 
 
 class PrerequisiteService:
+    """Checks a student's completed courses against a course's prerequisites (FR-02).
+
+    The degree audit (FR-16) uses it for the courses available now.
+    """
     def __init__(self, data_dir: str) -> None:
+        """Use the catalog and the history in data_dir."""
         self._courses = CourseModel(data_dir)
         self._history = HistoryModel(data_dir)
 
