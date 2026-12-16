@@ -19,6 +19,10 @@ EXPECTED_COLUMNS = {
     "meeting_times.csv": ["meeting_id", "section_id", "day_of_week", "start_time", "end_time"],
     "prerequisites.csv": ["course_id", "prerequisite_course_id", "min_grade"],
     "completed_courses.csv": ["student_id", "course_id", "term_id", "grade"],
+    "programs.csv": ["program_id", "code", "name"],
+    "requirement_groups.csv": ["program_id", "category", "required_credits"],
+    "program_courses.csv": ["program_id", "course_id", "category"],
+    "student_programs.csv": ["student_id", "program_id", "advisor_id"],
 }
 
 
@@ -49,6 +53,9 @@ def test_file_has_expected_columns(file_name: str, columns: List[str]) -> None:
         ("prerequisites.csv", "prerequisite_course_id", "courses.csv", "course_id"),
         ("completed_courses.csv", "course_id", "courses.csv", "course_id"),
         ("completed_courses.csv", "term_id", "terms.csv", "term_id"),
+        ("requirement_groups.csv", "program_id", "programs.csv", "program_id"),
+        ("program_courses.csv", "program_id", "programs.csv", "program_id"),
+        ("program_courses.csv", "course_id", "courses.csv", "course_id"),
     ],
 )
 def test_references_point_to_existing_rows(
@@ -67,6 +74,8 @@ def test_references_point_to_existing_rows(
         ("courses.csv", "code"),
         ("sections.csv", "section_id"),
         ("meeting_times.csv", "meeting_id"),
+        ("programs.csv", "program_id"),
+        ("student_programs.csv", "student_id"),
     ],
 )
 def test_keys_are_unique(file_name: str, key: str) -> None:
