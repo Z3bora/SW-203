@@ -72,15 +72,18 @@ class PrerequisiteService:
                 course.code, course.name, CANNOT_DETERMINE, checks, NO_HISTORY_NOTICE
             )
 
-        best = _best_grades(history)
+        best = best_grades(history)
         checks = tuple(_check_rule(rule, best.get(rule.course_id)) for rule in rules)
         status = _classify(checks)
         notice = INCOMPLETE_RULE_NOTICE if status == CANNOT_DETERMINE else None
         return PrerequisiteResult(course.code, course.name, status, checks, notice)
 
 
-def _best_grades(history: List[CompletedCourse]) -> Dict[int, str]:
-    """Best grade per course, so a repeated course counts with its highest grade."""
+def best_grades(history: List[CompletedCourse]) -> Dict[int, str]:
+    """Best grade per course, so a repeated course counts with its highest grade.
+
+    Shared with the degree audit (FR-16), so both features judge a repeated course the same way.
+    """
     best: Dict[int, str] = {}
     for record in history:
         current = best.get(record.course_id)
