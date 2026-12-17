@@ -8,6 +8,7 @@ from models.grade_scale import normalize_grade
 
 @dataclass(frozen=True)
 class CompletedCourse:
+    """One completed course of a student; the grade is always on the grade scale."""
     student_id: int
     course_id: int
     term_id: int
@@ -28,6 +29,7 @@ class HistoryModel:
     """Reads completed_courses.csv. It never changes it (SRS GR-3)."""
 
     def __init__(self, data_dir: str) -> None:
+        """Use completed_courses.csv in data_dir."""
         self._data_dir = data_dir
 
     def records(self, student_id: int) -> List[HistoryRecord]:
