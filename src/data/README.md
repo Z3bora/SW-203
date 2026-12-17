@@ -37,6 +37,17 @@ Each file has a header row. Column names follow the Phase 3 data dictionary.
 Term start and end dates are edited on the Terms page, which rewrites those two columns of
 `terms.csv` and keeps every other column as it is.
 
+## Files (owner: Member 4, FR-15 and FR-18)
+
+| File | Columns | Purpose |
+|---|---|---|
+| `notification_preferences.csv` | user_id, email_enabled | `yes` sends notifications by email as well as in the app. A user with no row gets in-app notifications only. |
+| `notifications.csv` | notification_id, user_id, event_type, event_key, channel, subject, message, created_at, sent_at, delivery_status, retry_count, is_read | One row per channel (IN_APP or EMAIL). Status is DELIVERED, SENT or FAILED. Created on first write and not committed. |
+| `email_outbox.csv` | sent_at, to, subject, message | Stand-in email gateway: each sent email is written here. Created on first write and not committed. |
+
+FR-15 (Reset Student History) deletes the student's rows from `completed_courses.csv`.
+`permissions.csv` lists `history/reset` (id 16, students) and `notifications/view` (id 17, every role).
+
 ## Files (owner: Member 3, FR-11 and FR-12)
 
 | File | Columns | Purpose |
