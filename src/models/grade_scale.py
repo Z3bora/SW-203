@@ -36,6 +36,7 @@ def normalize_grade(grade: str) -> str:
 
 
 def grade_points(grade: str) -> float:
+    """Grade points of a letter grade (any case). Raises DataSourceError if not on the scale."""
     return GRADE_POINTS[normalize_grade(grade)]
 
 

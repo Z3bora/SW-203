@@ -15,7 +15,7 @@ Member 4 owns the System & Student Management module: who may use the planner, w
 | FR-15 | Reset Student History | 5 | Completed |
 | FR-18 | Notification / Alert Management | 5 | Completed |
 
-All five are implemented in Python Flask with the MVC structure of the design document (Section 4.4.2): models in `src/models`, Jinja templates in `src/views/templates`, and Flask blueprints in `src/controllers`, with CSV files as the data store. All 317 tests of the project pass, 102 of them for this module.
+All five are implemented in Python Flask with the MVC structure of the design document (Section 4.4.2): models in `src/models`, Jinja templates in `src/views/templates`, and Flask blueprints in `src/controllers`, with CSV files as the data store. All 576 tests of the project pass, 102 of them for this module.
 
 ## 2. Requirements and how they are met
 
@@ -171,7 +171,7 @@ All tests run with `python -m pytest`. Each test works on a temporary copy of `s
 | test_history_reset.py | 11 | FR-15 | Pass |
 | test_notifications.py | 12 | FR-18 | Pass |
 | **Member 4 total** | **102** | | **Pass** |
-| Whole project | 317 | all modules | Pass |
+| Whole project | 576 | all modules | Pass |
 
 The tests are both unit tests of the models (rules, counts, file contents) and page tests through Flask's test client (status codes, messages, roles, audit entries).
 
@@ -200,7 +200,7 @@ The new pages were also checked by hand in the browser on a copy of the data: th
 - **Email** is written to an outbox file. Connecting a real mail server only needs an `EMAIL_SENDER` function.
 - **Registration window events** are sent when a window is created. A scheduler could also send a notice at the moment a window opens.
 - **The ADVISEES and DEPARTMENT scopes** are checked and passed to the pages, but there is no advisor-assignment or department data yet to filter by.
-- **Other modules** (for example FR-17 override decisions) can send notifications with `send_event` once they are built.
+- **Other modules** (for example FR-17 override decisions, Member 2) can send notifications with `send_event`.
 
 ## 6. Conclusion
 
@@ -211,6 +211,6 @@ The System & Student Management module meets all five of its requirements:
 - FR-15 lets a student safely reset their history.
 - FR-18 informs users about important events.
 
-Each requirement is traced to its model, view, controller and tests, and the whole project passes 317 tests.
+Each requirement is traced to its model, view, controller and tests, and the whole project passes 576 tests.
 
 User documentation: `docs/phase5/Member4_User_Guide.md`. Technical documentation: `docs/phase5/Member4_Technical_Documentation.md`.

@@ -19,6 +19,11 @@ COURSE_CODE_PATTERN = re.compile(r"[A-Za-z]{2,6}[0-9]{3}")
 
 @prerequisites_bp.route("/prerequisites")
 def check_page() -> Tuple[str, int]:
+    """FR-02: check the chosen course's prerequisites for the current student.
+
+    400 for an invalid code, 401 when signed out, 404 for a course not in the
+    catalog, 500 with Retry on a data failure.
+    """
     data_dir = current_app.config["DATA_DIR"]
     course_code = request.args.get("course", "").strip()
 

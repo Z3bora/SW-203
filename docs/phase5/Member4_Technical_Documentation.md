@@ -99,11 +99,11 @@ Permissions held by each role:
 
 | Role | Permission ids |
 |---|---|
-| Student | 1, 2, 4, 10, 11, 12–15 (Member 3), 16, 17 |
-| Advisor | 1, 3, 5, 17 |
-| Instructor | 1, 17 |
-| Chair | 1, 7, 17 |
-| Admin | 1, 6, 8, 9, 17 |
+| Student | 1, 2, 4, 10, 11, 12–15 (Member 3), 16 (Member 1), 17, 18 |
+| Advisor | 1, 3, 5, 18 |
+| Instructor | 1, 18 |
+| Chair | 1, 7, 18 |
+| Admin | 1, 6, 8, 9, 18 |
 
 ## 5. Terms and registration windows (FR-20)
 
@@ -198,7 +198,7 @@ Other modules send a notification with `send_event(event_type, user_id, event_ke
 
 ```
 pip install -r requirements.txt
-python -m pytest          # all 317 tests
+python -m pytest          # all 576 tests
 python src/app.py         # http://127.0.0.1:5000
 ```
 

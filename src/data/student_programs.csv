@@ -1,0 +1,4 @@
+student_id,program_id,advisor_id
+1001,1,2001
+1002,1,2001
+1003,,2001

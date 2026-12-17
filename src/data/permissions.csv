@@ -14,5 +14,6 @@ permission_id,resource,action,scope,description
 13,schedule,save,OWN,Save my proposed schedule.
 14,schedule,load,OWN,Load my saved schedule into the workspace.
 15,schedule,clear,OWN,Clear my schedule workspace.
-16,history,reset,OWN,Reset my completed-course history.
-17,notifications,view,OWN,See my notifications and set my email preference.
+16,degree_audit,view,OWN,View my degree progress and run my degree audit.
+17,history,reset,OWN,Reset my completed-course history.
+18,notifications,view,OWN,See my notifications and set my email preference.
