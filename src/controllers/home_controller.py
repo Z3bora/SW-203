@@ -6,4 +6,5 @@ home_bp = Blueprint("home", __name__)
 
 @home_bp.route("/")
 def index() -> str:
+    """The home page."""
     return render_template("home.html")

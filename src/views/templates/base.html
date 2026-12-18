@@ -11,12 +11,15 @@
     <a class="brand" href="{{ url_for('home.index') }}">Academic Course &amp; Schedule Planner</a>
     <nav class="site-nav" aria-label="Main">
       <a href="{{ url_for('courses.offerings') }}">Course Offerings</a>
+      <a href="{{ url_for('schedule.builder') }}">Schedule Builder</a>
       <a href="{{ url_for('prerequisites.check_page') }}">Prerequisite Check</a>
       <a href="{{ url_for('gpa.estimate') }}">GPA Estimate</a>
       {% if current_user and current_user.role_code == "STUDENT" %}
         <a href="{{ url_for('terms.show_my_registration_status') }}">My Registration</a>
         <a href="{{ url_for('schedule_manage.show_schedule_page') }}">My Schedule</a>
         <a href="{{ url_for('schedule.show_export_page') }}">Export Schedule</a>
+        <a href="{{ url_for('degree.show_progress') }}">Degree Progress</a>
+        <a href="{{ url_for('history.show_reset_page') }}">Reset History</a>
       {% endif %}
       {% if current_user and current_user.role_code in ("ADMIN", "CHAIR") %}
         <a href="{{ url_for('terms.show_term_settings_page') }}">Terms</a>
@@ -25,6 +28,7 @@
         <a href="{{ url_for('access.show_access_control_page') }}">Access Control</a>
       {% endif %}
       {% if current_user %}
+        <a href="{{ url_for('notifications.show_notifications') }}">Notifications</a>
         <form class="nav-form" method="post" action="{{ url_for('auth.sign_out') }}">
           <span>{{ current_user.full_name }}</span>
           <button class="button" type="submit">Sign out</button>

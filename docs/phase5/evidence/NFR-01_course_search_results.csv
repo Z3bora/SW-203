@@ -1,0 +1,101 @@
+number,category,url,millis,correct,passed,detail
+1,exact code,/courses?term_id=3&keyword=CHEM221,18.17,True,True,1 courses
+2,exact code,/courses?term_id=3&keyword=BIOL379,18.21,True,True,1 courses
+3,exact code,/courses?term_id=3&keyword=STAT232,27.30,True,True,1 courses
+4,exact code,/courses?term_id=3&keyword=ENGL428,17.71,True,True,1 courses
+5,exact code,/courses?term_id=3&keyword=MATH446,15.43,True,True,1 courses
+6,exact code,/courses?term_id=3&keyword=CSAI320,15.49,True,True,1 courses
+7,exact code,/courses?term_id=3&keyword=BIOL310,18.56,True,True,1 courses
+8,exact code,/courses?term_id=3&keyword=PHYS359,21.86,True,True,1 courses
+9,exact code,/courses?term_id=3&keyword=MATH402,23.36,True,True,1 courses
+10,exact code,/courses?term_id=3&keyword=STAT135,20.28,True,True,1 courses
+11,partial code,/courses?term_id=3&keyword=ECON1,20.79,True,True,6 courses
+12,partial code,/courses?term_id=3&keyword=DSAI4,20.28,True,True,5 courses
+13,partial code,/courses?term_id=3&keyword=biol2,23.73,True,True,1 courses
+14,partial code,/courses?term_id=3&keyword=stat3,20.96,True,True,4 courses
+15,partial code,/courses?term_id=3&keyword=engl3,27.36,True,True,4 courses
+16,partial code,/courses?term_id=3&keyword=chem3,17.63,True,True,4 courses
+17,partial code,/courses?term_id=3&keyword=CSAI1,22.80,True,True,9 courses
+18,name word,/courses?term_id=3&keyword=Optimization,26.51,True,True,9 courses
+19,name word,/courses?term_id=3&keyword=Statistics,25.70,True,True,13 courses
+20,name word,/courses?term_id=3&keyword=markets,21.66,True,True,13 courses
+21,name word,/courses?term_id=3&keyword=NETWORKS,24.75,True,True,16 courses
+22,name word,/courses?term_id=3&keyword=Graphics,21.75,True,True,5 courses
+23,name word,/courses?term_id=3&keyword=robotics,21.23,True,True,18 courses
+24,name word,/courses?term_id=3&keyword=CHEMISTRY,21.29,True,True,12 courses
+25,name word,/courses?term_id=3&keyword=algebra,20.82,True,True,11 courses
+26,name word,/courses?term_id=3&keyword=Design,22.91,True,True,10 courses
+27,name word,/courses?term_id=3&keyword=SIGNALS,29.24,True,True,9 courses
+28,two-word name,/courses?term_id=3&keyword=Principles+of+Markets,18.05,True,True,2 courses
+29,two-word name,/courses?term_id=3&keyword=Principles+of+Learning,18.04,True,True,2 courses
+30,two-word name,/courses?term_id=3&keyword=Topics+in+Systems,18.23,True,True,1 courses
+31,two-word name,/courses?term_id=3&keyword=Applied+Mechanics,19.05,True,True,3 courses
+32,two-word name,/courses?term_id=3&keyword=Advanced+Algebra,20.56,True,True,4 courses
+33,semester only,/courses?term_id=3,46.39,True,True,231 courses
+34,semester only,/courses?term_id=3,48.21,True,True,231 courses
+35,mixed case and spaces,/courses?term_id=3&keyword=++dAtA++,21.04,True,True,26 courses
+36,mixed case and spaces,/courses?term_id=3&keyword=csai+201,22.00,True,True,no-match message
+37,mixed case and spaces,/courses?term_id=3&keyword=+Systems,23.58,True,True,10 courses
+38,mixed case and spaces,/courses?term_id=3&keyword=MATH+++1,17.98,True,True,no-match message
+39,no match,/courses?term_id=3&keyword=zzz,25.46,True,True,no-match message
+40,no match,/courses?term_id=3&keyword=qqq,17.81,True,True,no-match message
+41,no match,/courses?term_id=3&keyword=xyz,20.86,True,True,no-match message
+42,no match,/courses?term_id=3&keyword=nomatch,22.43,True,True,no-match message
+43,no match,/courses?term_id=3&keyword=QWE9,23.72,True,True,no-match message
+44,no match,/courses?term_id=3&keyword=Z900,21.73,True,True,no-match message
+45,no match,/courses?term_id=3&keyword=kkkk,17.05,True,True,no-match message
+46,no match,/courses?term_id=3&keyword=Basket+Weaving,16.74,True,True,no-match message
+47,no match,/courses?term_id=3&keyword=Astrology,16.19,True,True,no-match message
+48,no match,/courses?term_id=3&keyword=Cooking,15.52,True,True,no-match message
+49,exact code,/courses?term_id=4&keyword=CHEM133,22.53,True,True,1 courses
+50,exact code,/courses?term_id=4&keyword=NANO353,19.22,True,True,1 courses
+51,exact code,/courses?term_id=4&keyword=PHYS423,23.42,True,True,1 courses
+52,exact code,/courses?term_id=4&keyword=CHEM173,17.11,True,True,1 courses
+53,exact code,/courses?term_id=4&keyword=BIOL410,20.38,True,True,1 courses
+54,exact code,/courses?term_id=4&keyword=ECON418,25.29,True,True,1 courses
+55,exact code,/courses?term_id=4&keyword=CSAI323,15.82,True,True,1 courses
+56,exact code,/courses?term_id=4&keyword=DSAI118,17.22,True,True,1 courses
+57,exact code,/courses?term_id=4&keyword=DSAI125,18.30,True,True,1 courses
+58,exact code,/courses?term_id=4&keyword=PHYS395,16.81,True,True,1 courses
+59,partial code,/courses?term_id=4&keyword=ECON3,17.37,True,True,5 courses
+60,partial code,/courses?term_id=4&keyword=nano4,19.16,True,True,6 courses
+61,partial code,/courses?term_id=4&keyword=PHYS1,21.96,True,True,8 courses
+62,partial code,/courses?term_id=4&keyword=chem1,18.69,True,True,5 courses
+63,partial code,/courses?term_id=4&keyword=BIOL3,24.60,True,True,5 courses
+64,partial code,/courses?term_id=4&keyword=csai4,20.19,True,True,7 courses
+65,partial code,/courses?term_id=4&keyword=math3,19.57,True,True,4 courses
+66,name word,/courses?term_id=4&keyword=Systems,21.64,True,True,9 courses
+67,name word,/courses?term_id=4&keyword=WRITING,25.80,True,True,10 courses
+68,name word,/courses?term_id=4&keyword=design,20.09,True,True,12 courses
+69,name word,/courses?term_id=4&keyword=SECURITY,19.07,True,True,7 courses
+70,name word,/courses?term_id=4&keyword=Signals,24.10,True,True,7 courses
+71,name word,/courses?term_id=4&keyword=ALGEBRA,22.49,True,True,9 courses
+72,name word,/courses?term_id=4&keyword=Networks,22.62,True,True,16 courses
+73,name word,/courses?term_id=4&keyword=chemistry,20.87,True,True,10 courses
+74,name word,/courses?term_id=4&keyword=Graphics,22.25,True,True,8 courses
+75,name word,/courses?term_id=4&keyword=Data,29.29,True,True,26 courses
+76,two-word name,/courses?term_id=4&keyword=Advanced+Writing,15.67,True,True,4 courses
+77,two-word name,/courses?term_id=4&keyword=Applied+Robotics,16.39,True,True,5 courses
+78,two-word name,/courses?term_id=4&keyword=Advanced+Data,16.64,True,True,2 courses
+79,two-word name,/courses?term_id=4&keyword=Applied+Statistics,15.40,True,True,no-match message
+80,two-word name,/courses?term_id=4&keyword=Applied+Security,16.73,True,True,1 courses
+81,semester only,/courses?term_id=4,50.23,True,True,231 courses
+82,semester only,/courses?term_id=4,50.89,True,True,231 courses
+83,mixed case and spaces,/courses?term_id=4&keyword=++dAtA++,22.49,True,True,26 courses
+84,mixed case and spaces,/courses?term_id=4&keyword=csai+201,17.46,True,True,no-match message
+85,mixed case and spaces,/courses?term_id=4&keyword=+Systems,16.85,True,True,9 courses
+86,mixed case and spaces,/courses?term_id=4&keyword=MATH+++1,15.58,True,True,no-match message
+87,no match,/courses?term_id=4&keyword=Poetry+999,22.30,True,True,no-match message
+88,no match,/courses?term_id=4&keyword=jjj-jjj,16.30,True,True,no-match message
+89,no match,/courses?term_id=4&keyword=Underwater,19.75,True,True,no-match message
+90,no match,/courses?term_id=4&keyword=ZZ100,19.50,True,True,no-match message
+91,no match,/courses?term_id=4&keyword=Dance,16.07,True,True,no-match message
+92,no match,/courses?term_id=4&keyword=Knitting,18.24,True,True,no-match message
+93,no match,/courses?term_id=4&keyword=vvv,18.42,True,True,no-match message
+94,no match,/courses?term_id=4&keyword=Opera,18.15,True,True,no-match message
+95,no match,/courses?term_id=4&keyword=Origami,19.26,True,True,no-match message
+96,no match,/courses?term_id=4&keyword=Yoga,20.34,True,True,no-match message
+97,partial code,/courses?term_id=3&keyword=CSAI2,20.04,True,True,7 courses
+98,semester with no offerings,/courses?term_id=1,15.39,True,True,not-recorded message
+99,semester with no offerings,/courses?term_id=2,21.31,True,True,not-recorded message
+100,semester with no offerings,/courses?term_id=5,14.25,True,True,not-recorded message

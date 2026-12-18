@@ -20,7 +20,11 @@ Each file has a header row. Column names follow the Phase 3 data dictionary.
 | `sections.csv` | section_id, course_id, term_id, section_number, max_capacity, enrolled_count, status | Course offerings per term. Status is OPEN, FULL or CANCELLED. |
 | `meeting_times.csv` | meeting_id, section_id, day_of_week, start_time, end_time | Weekly time slots of a section. Used by conflict detection (FR-04). |
 | `prerequisites.csv` | course_id, prerequisite_course_id, min_grade | A course requires **all** of its listed prerequisites, each at the minimum letter grade. |
-| `completed_courses.csv` | student_id, course_id, term_id, grade | Completed-course history with letter grades. Used by FR-02 and FR-05. |
+| `completed_courses.csv` | student_id, course_id, term_id, grade | Completed-course history with letter grades. Used by FR-02, FR-05 and FR-16. |
+| `programs.csv` | program_id, code, name | Degree programs (FR-16). |
+| `requirement_groups.csv` | program_id, category, required_credits | Credits a program requires per category. Category is CORE, GENERAL_EDUCATION or ELECTIVE; at most one row per program and category. |
+| `program_courses.csv` | program_id, course_id, category | Which courses count toward which group. A course is in at most one group of a program. |
+| `student_programs.csv` | student_id, program_id, advisor_id | Each student's program and advisor (`advisor_id` is a `users.csv` id). An empty `program_id` means no program is recorded. |
 
 ## Files (owner: Member 4, FR-19 and FR-20)
 
@@ -36,6 +40,17 @@ Each file has a header row. Column names follow the Phase 3 data dictionary.
 
 Term start and end dates are edited on the Terms page, which rewrites those two columns of
 `terms.csv` and keeps every other column as it is.
+
+## Files (owner: Member 4, FR-15 and FR-18)
+
+| File | Columns | Purpose |
+|---|---|---|
+| `notification_preferences.csv` | user_id, email_enabled | `yes` sends notifications by email as well as in the app. A user with no row gets in-app notifications only. |
+| `notifications.csv` | notification_id, user_id, event_type, event_key, channel, subject, message, created_at, sent_at, delivery_status, retry_count, is_read | One row per channel (IN_APP or EMAIL). Status is DELIVERED, SENT or FAILED. Created on first write and not committed. |
+| `email_outbox.csv` | sent_at, to, subject, message | Stand-in email gateway: each sent email is written here. Created on first write and not committed. |
+
+FR-15 (Reset Student History) deletes the student's rows from `completed_courses.csv`.
+`permissions.csv` lists `history/reset` (id 17, students) and `notifications/view` (id 18, every role); id 16 is Member 1's `degree_audit/view`.
 
 ## Files (owner: Member 3, FR-11 and FR-12)
 
@@ -101,6 +116,26 @@ Add a row to `permissions.csv` and `role_permissions.csv` for each new resource/
 - Damage to a file's structure (a missing column, or an id that is not a whole number) is a
   data failure: the page shows an error with Retry and no result.
 
+## Rules for the degree audit (team decisions for SRS FR-16)
+
+- A course is **Complete** when the student's best grade is D or better; F is not passed.
+- A course in the saved schedule (FR-11) of the ACTIVE term is **In progress**; one in the
+  saved schedule of a PLANNED term is **Planned**. There is no enrollment file, so the saved
+  schedule stands in for the "current position" named in the SRS.
+- Completed credits count toward a group only up to its required credits. Total = sum of the
+  groups. Percent complete = counted / total, rounded half-up to 1 decimal place (21/33 = 63.6%).
+- A course is **available** when it is Remaining (not complete and in no saved schedule) and
+  the FR-02 check says "satisfied". Passed courses that belong to no group are listed but not
+  counted.
+- The courses of a group must add up to at least its required credits; otherwise the program
+  data is a data failure (the student could never reach 100%).
+- No program recorded: the advisor's contact is shown instead of an audit (UC-16 2a).
+- There is no UIS connection in this project. The record date is the last change of
+  `completed_courses.csv`; older than 24 hours shows that date with a notice, and the audit
+  still uses the data (UC-16 2b).
+- Damaged program data (unknown category, credits not above 0, a course in two groups, an
+  unknown course or program) is a data failure: error with Retry and no audit (GR-1).
+
 ## Test cases built into the sample data
 
 | Case | Where |
@@ -116,3 +151,6 @@ Add a row to `permissions.csv` and `role_permissions.csv` for each new resource/
 | Student with history | 1001 (prerequisites met for CSAI201) |
 | Student with weak grades | 1002 (CSAI101 grade D, below the C needed for CSAI102) |
 | Student with no history | 1003 (GPA cannot be calculated) |
+| Degree audit in progress | 1001: 21 of 33 credits (63.6%), CSAI201 and CSAI203 available |
+| Grade D counts as complete | 1002: CSAI101 (D) complete, 8 of 33 credits (24.2%) |
+| No program recorded | 1003: the advisor's contact is shown instead of an audit |

@@ -10,6 +10,7 @@ from flask import current_app, session
 
 
 def current_student_id() -> Optional[int]:
+    """The signed-in user's id, or the configured demo student (None unless set)."""
     user_id = session.get("user_id")
     if isinstance(user_id, int) and user_id > 0:
         return user_id
