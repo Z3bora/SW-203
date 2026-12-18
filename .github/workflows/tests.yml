@@ -3,7 +3,7 @@ name: Tests
 # Runs the whole pytest suite on every push and pull request (Member 3, Phase 5).
 on:
   push:
-    branches: [main, member3]
+    branches: [main, member3, Bonus]
   pull_request:
   workflow_dispatch:
 
