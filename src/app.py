@@ -18,11 +18,11 @@ from controllers.gpa_controller import gpa_bp
 from controllers.history_controller import history_bp
 from controllers.home_controller import home_bp
 from controllers.notification_controller import notification_bp
+from controllers.override_controller import override_bp
 from controllers.prerequisite_controller import prerequisites_bp
 from controllers.schedule_controller import schedule_bp
 from controllers.schedule_management_controller import schedule_manage_bp
 from controllers.term_controller import term_bp
-from controllers.override_controller import override_bp
 
 
 def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
@@ -51,6 +51,9 @@ def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
     app.register_blueprint(access_bp)
     app.register_blueprint(term_bp)
     app.register_blueprint(schedule_manage_bp)
+    app.register_blueprint(degree_bp)
+    app.register_blueprint(history_bp)
+    app.register_blueprint(notification_bp)
     app.register_blueprint(override_bp)
     return app
 
