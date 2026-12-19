@@ -1,11 +1,12 @@
 name: CI
 
-# Runs automatically on every push and every pull request, as required for Phase 5.
+# Runs on every push and every pull request (Phase 5 requirement).
 on:
   push:
     branches: ["**"]
   pull_request:
     branches: ["**"]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -19,12 +20,29 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Run pytest
-        run: python -m pytest tests/ -v
+      - name: Run pytest with coverage
+        run: |
+          python -m pytest tests/ -v \
+            --junitxml=test-results.xml \
+            --cov=src/models --cov=src/controllers \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml
+
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-evidence
+          path: |
+            test-results.xml
+            coverage.xml
 
   docker:
     name: Build and verify Docker image
@@ -40,7 +58,6 @@ jobs:
       - name: Verify image runs and serves requests
         run: |
           docker run -d --name sw203-ci -p 5000:5000 sw203-app:ci
-          # Give Flask a moment to start before checking it responds.
           for i in $(seq 1 10); do
             if curl -sf http://127.0.0.1:5000/ > /dev/null; then
               echo "App responded successfully."
