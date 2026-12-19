@@ -52,6 +52,9 @@ def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
     app.register_blueprint(term_bp)
     app.register_blueprint(schedule_manage_bp)
     app.register_blueprint(override_bp)
+    app.register_blueprint(degree_bp)
+    app.register_blueprint(notification_bp)
+    app.register_blueprint(history_bp)
     return app
 
 
