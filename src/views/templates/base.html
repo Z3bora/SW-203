@@ -27,6 +27,9 @@
       {% if current_user and current_user.role_code == "ADMIN" %}
         <a href="{{ url_for('access.show_access_control_page') }}">Access Control</a>
       {% endif %}
+      {% if current_user and current_user.role_code in ("ADMIN", "CHAIR", "ADVISOR") %}
+        <a href="{{ url_for('overrides.manage') }}">Override Requests</a>
+      {% endif %}
       {% if current_user %}
         <a href="{{ url_for('notifications.show_notifications') }}">Notifications</a>
         <form class="nav-form" method="post" action="{{ url_for('auth.sign_out') }}">
