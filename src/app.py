@@ -19,6 +19,7 @@ from controllers.prerequisite_controller import prerequisites_bp
 from controllers.schedule_controller import schedule_bp
 from controllers.schedule_management_controller import schedule_manage_bp
 from controllers.term_controller import term_bp
+from controllers.override_controller import override_bp
 
 
 def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
@@ -47,6 +48,7 @@ def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
     app.register_blueprint(access_bp)
     app.register_blueprint(term_bp)
     app.register_blueprint(schedule_manage_bp)
+    app.register_blueprint(override_bp)
     return app
 
 
