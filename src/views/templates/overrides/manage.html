@@ -92,3 +92,97 @@
   {% endif %}
 </section>
 {% endblock %}
+{% extends "base.html" %}
+{% block title %}Override Requests{% endblock %}
+
+{% block content %}
+<h1>Advisor Override &amp; Prerequisite Waivers</h1>
+
+{% if success_message %}
+  <p class="notice" role="status">{{ success_message }}</p>
+{% endif %}
+{% if error_message %}
+  <p class="error" role="alert">{{ error_message }}</p>
+{% endif %}
+
+{% if not is_reviewer %}
+<section>
+  <h2>Submit New Override Request</h2>
+  <form method="post" action="{{ url_for('overrides.submit') }}">
+    <div>
+      <label for="section_id">Section ID</label>
+      <input id="section_id" name="section_id" type="number" min="1" required>
+    </div>
+
+    <div>
+      <label for="override_type">Override Type</label>
+      <select id="override_type" name="override_type" required>
+        {% for otype in override_types %}
+          <option value="{{ otype }}">{{ otype }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label for="justification">Justification</label>
+      <textarea id="justification" name="justification" rows="3" required></textarea>
+    </div>
+
+    <button class="button" type="submit">Submit Request</button>
+  </form>
+</section>
+{% endif %}
+
+<section>
+  <h2>{% if is_reviewer %}Override Requests to Review{% else %}Your Override Requests{% endif %}</h2>
+
+  {% if not requests_list %}
+    <p>No override requests found.</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student ID</th>
+          <th>Section ID</th>
+          <th>Type</th>
+          <th>Justification</th>
+          <th>Status</th>
+          <th>Submitted</th>
+          <th>Advisor Comment</th>
+          {% if is_reviewer %}
+            <th>Decision</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in requests_list %}
+        <tr>
+          <td>#{{ req.request_id }}</td>
+          <td>{{ req.student_id }}</td>
+          <td>{{ req.section_id }}</td>
+          <td>{{ req.override_type }}</td>
+          <td>{{ req.justification }}</td>
+          <td><strong>{{ req.status }}</strong></td>
+          <td>{{ req.submitted_at }}</td>
+          <td>{{ req.decision_comment or "not available" }}</td>
+          {% if is_reviewer %}
+            <td>
+              <form method="post" action="{{ url_for('overrides.decide', request_id=req.request_id) }}">
+                <select name="decision" aria-label="Decision for request {{ req.request_id }}" required>
+                  {% for d in decisions %}
+                    <option value="{{ d }}">{{ d }}</option>
+                  {% endfor %}
+                </select>
+                <input name="decision_comment" type="text" placeholder="Decision comment">
+                <button class="button" type="submit">Save</button>
+              </form>
+            </td>
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</section>
+{% endblock %}
