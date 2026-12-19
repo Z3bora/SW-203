@@ -24,6 +24,7 @@ from controllers.schedule_management_controller import schedule_manage_bp
 from controllers.override_controller import override_bp
 from controllers.term_controller import term_bp
 from controllers.override_controller import override_bp
+from controllers.bonus_controller import bonus_bp
 
 
 def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
@@ -55,6 +56,7 @@ def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
     app.register_blueprint(override_bp)
     app.register_blueprint(degree_bp)
     app.register_blueprint(notification_bp)
+    app.register_blueprint(bonus_bp)
     app.register_blueprint(history_bp)
     return app
 
