@@ -21,6 +21,7 @@ from controllers.notification_controller import notification_bp
 from controllers.prerequisite_controller import prerequisites_bp
 from controllers.schedule_controller import schedule_bp
 from controllers.schedule_management_controller import schedule_manage_bp
+from controllers.override_controller import override_bp
 from controllers.term_controller import term_bp
 from controllers.override_controller import override_bp
 
