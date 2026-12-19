@@ -1,4 +1,4 @@
-"""The audit log: a list of important events that is only ever added to (FR-19, FR-20)."""
+"""The audit log: a list of important events that is only ever added to (FR-15, FR-18, FR-19, FR-20)."""
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -14,6 +14,8 @@ PERMISSION_TAKEN = "ROLE_PERMISSION_REMOVED"
 TERM_DATES_CHANGED = "TERM_DATES_CHANGED"
 WINDOW_ADDED = "REGISTRATION_WINDOW_ADDED"
 WINDOW_REMOVED = "REGISTRATION_WINDOW_REMOVED"
+HISTORY_RESET = "STUDENT_HISTORY_RESET"
+NOTIFICATION_FAILED = "NOTIFICATION_FAILED"
 
 
 class AuditLogModel:

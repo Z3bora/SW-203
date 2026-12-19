@@ -16,8 +16,9 @@ requirements are implemented and tested.
 | FR-09 | Review Conflict Results | 12-13 | UC-09 | **Completed** | `GET /schedule/manage` (Conflict results panel) | page tests + `test_conflict_detector.py` |
 | FR-12 | Load Saved Schedule | 14 | UC-12 | **Completed** | `POST /schedule/load` | in `test_schedule_management.py` |
 
-Tests: `test_conflict_detector.py` (17), `test_schedule_validation.py` (15) and
-`test_schedule_management.py` (43), 75 in total. With the 216 existing tests the total is 291,
+Tests: `test_conflict_detector.py` (17), `test_schedule_validation.py` (15),
+`test_schedule_management.py` (43), and `test_schedule_management_errors.py` (9),
+84 in total. With the 216 existing tests, the current full suite contains 300 tests,
 all passing (`python -m pytest`).
 
 ## 2. Design of the module (MVC)

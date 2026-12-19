@@ -29,6 +29,7 @@ INVALID_RECORDS_MESSAGE = (
 
 @dataclass(frozen=True)
 class GpaCourse:
+    """A history record that counts toward the GPA, with its grade points."""
     code: str
     name: str
     term_name: str
@@ -39,6 +40,7 @@ class GpaCourse:
 
 @dataclass(frozen=True)
 class ExcludedCourse:
+    """A history record left out of the GPA: an earlier attempt of a repeated course."""
     code: str
     name: str
     term_name: str
@@ -48,12 +50,17 @@ class ExcludedCourse:
 
 @dataclass(frozen=True)
 class InvalidRecord:
+    """A history record that cannot be used, with the reason. It stops the estimate (GR-1)."""
     record: str  # course and semester as far as they are known
     reason: str
 
 
 @dataclass(frozen=True)
 class GpaResult:
+    """The estimated GPA (FR-05) and the records behind it.
+
+    gpa is None when no GPA can be shown; message then says why.
+    """
     gpa: Optional[Decimal] = None  # rounded for display; None when no GPA can be shown
     unrounded: Optional[Decimal] = None
     included: Tuple[GpaCourse, ...] = ()
@@ -81,6 +88,7 @@ def weighted_gpa(entries: Sequence[Tuple[Decimal, int]]) -> Optional[Decimal]:
 
 
 def round_gpa(value: Decimal) -> Decimal:
+    """Round a GPA for display to two decimal places, half-up."""
     return value.quantize(DISPLAY_PLACES, rounding=ROUND_HALF_UP)
 
 
@@ -88,11 +96,16 @@ class GpaModel:
     """Calculates the estimated GPA from the recorded history. Read-only (GR-3)."""
 
     def __init__(self, data_dir: str) -> None:
+        """Use the history and the course catalog in data_dir."""
         self._data_dir = data_dir
         self._history = HistoryModel(data_dir)
         self._courses = CourseModel(data_dir)
 
     def calculate(self, student_id: int) -> GpaResult:
+        """Estimate the GPA of one student from the recorded history.
+
+        Raises DataSourceError when a needed file is missing or damaged.
+        """
         records = self._history.records(student_id)
         if not records:
             return GpaResult(message=NO_HISTORY_MESSAGE)

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Reset History - Academic Planner{% endblock %}
+
+{% block content %}
+  <h1>Reset Course History</h1>
+
+  {% if load_failed %}
+    <div class="message message-error" role="alert">
+      Your course history could not be loaded. Nothing was changed.
+      <a class="button" href="{{ retry_url }}">Retry</a>
+    </div>
+  {% else %}
+    {% with messages = get_flashed_messages() %}
+      {% for text in messages %}
+        <p class="message message-info" role="status">{{ text }}</p>
+      {% endfor %}
+    {% endwith %}
+    {% if error %}
+      <p class="message message-error" role="alert">{{ error }}</p>
+    {% endif %}
+    {% if cancelled %}
+      <p class="message message-info" role="status">Reset cancelled. Nothing was deleted.</p>
+    {% endif %}
+
+    {% if step == "confirm" %}
+      <p class="message message-notice" role="alert">
+        Delete all {{ count }} completed course{{ "" if count == 1 else "s" }} and grades from your history?
+        Your GPA estimate will be cleared. This cannot be undone.
+      </p>
+      <div class="button-row">
+        <form method="post" action="{{ url_for('history.reset_history') }}">
+          <input type="hidden" name="confirm" value="yes">
+          <button class="button button-danger" type="submit">Yes, delete my history</button>
+        </form>
+        <a class="button button-outline" href="{{ url_for('history.show_reset_page', cancelled=1) }}">Cancel</a>
+      </div>
+    {% else %}
+      <p class="hint">Completed courses in your history: <strong>{{ count }}</strong>.</p>
+      {% if count > 0 %}
+        <form method="post" action="{{ url_for('history.reset_history') }}">
+          <button class="button button-danger" type="submit">Reset History</button>
+        </form>
+      {% else %}
+        <p class="message message-notice">Your history is empty, so there is nothing to reset.</p>
+        <button class="button" type="button" disabled>Reset History</button>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endblock %}

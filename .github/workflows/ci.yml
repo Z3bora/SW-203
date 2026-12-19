@@ -1,0 +1,53 @@
+name: CI
+
+# Runs automatically on every push and every pull request, as required for Phase 5.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  test:
+    name: Run automated test suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pytest
+        run: python -m pytest tests/ -v
+
+  docker:
+    name: Build and verify Docker image
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t sw203-app:ci .
+
+      - name: Verify image runs and serves requests
+        run: |
+          docker run -d --name sw203-ci -p 5000:5000 sw203-app:ci
+          # Give Flask a moment to start before checking it responds.
+          for i in $(seq 1 10); do
+            if curl -sf http://127.0.0.1:5000/ > /dev/null; then
+              echo "App responded successfully."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "App did not respond in time."
+          docker logs sw203-ci
+          exit 1

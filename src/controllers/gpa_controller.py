@@ -15,6 +15,10 @@ gpa_bp = Blueprint("gpa", __name__)
 
 @gpa_bp.route("/gpa")
 def estimate() -> Tuple[str, int]:
+    """FR-05: show the current student's estimated GPA.
+
+    401 when signed out; 500 with Retry on a data failure.
+    """
     student_id = current_student_id()
     if student_id is None:
         return _render(sign_in_required=True, status=401)

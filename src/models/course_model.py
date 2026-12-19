@@ -16,6 +16,7 @@ CANCELLED_STATUS = "CANCELLED"
 
 @dataclass(frozen=True)
 class Term:
+    """A semester from terms.csv; status is recorded there (for example ACTIVE or PLANNED)."""
     term_id: int
     name: str
     status: str
@@ -23,6 +24,7 @@ class Term:
 
 @dataclass(frozen=True)
 class MeetingTime:
+    """One weekly meeting of a section. Times are HH:MM, or None when not recorded (GR-1)."""
     day: str
     start_time: Optional[str]  # None when the time is not recorded
     end_time: Optional[str]
@@ -30,6 +32,7 @@ class MeetingTime:
 
 @dataclass(frozen=True)
 class Section:
+    """A section and its meetings. Capacity, enrolment and status are None when not recorded."""
     section_id: int
     section_number: str
     max_capacity: Optional[int]  # None when not recorded
@@ -40,6 +43,7 @@ class Section:
 
 @dataclass(frozen=True)
 class CourseOffering:
+    """A course offered in one semester, with its non-cancelled sections there (FR-01)."""
     course_id: int
     code: str
     name: str
@@ -49,6 +53,7 @@ class CourseOffering:
 
 @dataclass(frozen=True)
 class CourseSummary:
+    """A catalog course without sections: code, name and credit hours."""
     course_id: int
     code: str
     name: str
@@ -57,6 +62,7 @@ class CourseSummary:
 
 @dataclass(frozen=True)
 class PrerequisiteInfo:
+    """One prerequisite of a course, as the section page shows it (FR-06)."""
     course_id: int
     code: Optional[str]  # None when the course is missing from the catalog
     name: Optional[str]
@@ -65,6 +71,7 @@ class PrerequisiteInfo:
 
 @dataclass(frozen=True)
 class SectionDetails:
+    """Everything the section page shows (FR-06): course, semester, section, prerequisites."""
     course_id: int
     code: str
     name: str
@@ -78,9 +85,11 @@ class CourseModel:
     """Reads the catalog CSV files. It never changes them (SRS GR-3)."""
 
     def __init__(self, data_dir: str) -> None:
+        """Use the catalog files in data_dir. Nothing is read until a method is called."""
         self._data_dir = data_dir
 
     def list_terms(self) -> List[Term]:
+        """All semesters by start date. Raises DataSourceError if terms.csv is damaged."""
         rows = read_rows(self._data_dir, "terms.csv")
         try:
             # term_id breaks ties so terms with the same start date keep a fixed order.

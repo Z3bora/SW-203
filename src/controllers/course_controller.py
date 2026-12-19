@@ -22,6 +22,11 @@ KEYWORD_ERROR = (
 
 @course_bp.route("/courses")
 def offerings() -> Tuple[str, int]:
+    """FR-01: list the semesters and, once one is chosen, its courses filtered by keyword.
+
+    400 for an invalid semester or keyword (the semester's list stays on screen),
+    500 with Retry when the data cannot be read.
+    """
     model = CourseModel(current_app.config["DATA_DIR"])
     raw_term_id = request.args.get("term_id", "").strip()
     keyword = request.args.get("keyword", "")

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% macro course_table(courses) %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Course</th><th>Credit hours</th><th>Status</th><th>Grade</th></tr>
+      </thead>
+      <tbody>
+        {% for course in courses %}
+          <tr>
+            <td>{{ course.code }} - {{ course.name }}</td>
+            <td>{{ course.credit_hours }}</td>
+            <td>{{ course.status }}</td>
+            <td>{{ course.grade or "-" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endmacro %}
+
+{% block title %}Degree Progress - Academic Planner{% endblock %}
+
+{% block content %}
+  <h1>Degree Progress</h1>
+
+  {% if load_failed %}
+    <div class="message message-error" role="alert">
+      The degree audit could not be built because the program or course data could not be loaded.
+      No audit is shown.
+      <a class="button" href="{{ retry_url }}">Retry</a>
+    </div>
+  {% elif not audit.has_program %}
+    <p class="message message-info" role="status">{{ audit.message }}</p>
+    {% if audit.advisor %}
+      <p>
+        Your academic advisor: <strong>{{ audit.advisor.name }}</strong>,
+        <a href="mailto:{{ audit.advisor.email }}">{{ audit.advisor.email }}</a>
+      </p>
+    {% else %}
+      <p>No advisor is recorded for you. Please contact the academic advising office.</p>
+    {% endif %}
+  {% else %}
+    <p class="hint">
+      Academic record updated: {{ audit.record_updated_at.strftime("%Y-%m-%d %H:%M") }}
+    </p>
+    {% if audit.record_is_stale %}
+      <p class="message message-notice" role="note">
+        Your academic record is more than 24 hours old. The audit below uses the data available
+        on {{ audit.record_updated_at.strftime("%Y-%m-%d %H:%M") }}.
+      </p>
+    {% endif %}
+
+    <section aria-live="polite">
+      <h2>{{ audit.program_name }} ({{ audit.program_code }})</h2>
+      <p class="gpa-value">
+        <strong>{{ audit.percent_complete }}%</strong> complete:
+        {{ audit.counted_credits }} of {{ audit.total_credits }} credits,
+        {{ audit.remaining_credits }} credits remaining.
+      </p>
+      <progress max="{{ audit.total_credits }}" value="{{ audit.counted_credits }}"
+                aria-label="Degree progress: {{ audit.percent_complete }}% complete">
+        {{ audit.percent_complete }}%
+      </progress>
+      <p class="message message-notice" role="note">
+        This audit is a planning estimate from the records in this planner. It is not an official
+        degree audit.
+      </p>
+      {% if audit.advisor %}
+        <p class="hint">Advisor: {{ audit.advisor.name }}, {{ audit.advisor.email }}</p>
+      {% endif %}
+      <a class="button" href="{{ url_for('degree.download_pdf') }}">Export audit as PDF</a>
+    </section>
+
+    {% for group in audit.groups %}
+      <h2>{{ group.name }}</h2>
+      <p>
+        {{ group.counted_credits }} of {{ group.required_credits }} credits counted,
+        {{ group.remaining_credits }} remaining.
+        In progress: {{ group.in_progress_credits }}. Planned: {{ group.planned_credits }}.
+      </p>
+      {{ course_table(group.courses) }}
+    {% endfor %}
+
+    <h2>Available now</h2>
+    {% if audit.notice %}
+      <p class="message message-info" role="status">{{ audit.notice }}</p>
+    {% endif %}
+    {% if audit.available %}
+      <p class="hint">Courses you have not completed whose prerequisites are satisfied.</p>
+      {{ course_table(audit.available) }}
+    {% else %}
+      <p>No course is available yet.</p>
+    {% endif %}
+
+    {% if audit.outside_program %}
+      <h2>Completed outside the program</h2>
+      <p class="hint">These courses are not part of your program, so they are not counted.</p>
+      {{ course_table(audit.outside_program) }}
+    {% endif %}
+  {% endif %}
+{% endblock %}

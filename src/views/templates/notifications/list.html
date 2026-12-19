@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications - Academic Planner{% endblock %}
+
+{% block content %}
+  <h1>Notifications</h1>
+
+  {% if load_failed %}
+    <div class="message message-error" role="alert">
+      Your notifications could not be loaded.
+      <a class="button" href="{{ retry_url }}">Retry</a>
+    </div>
+  {% else %}
+    {% with messages = get_flashed_messages() %}
+      {% for text in messages %}
+        <p class="message message-info" role="status">{{ text }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form class="nav-form" method="post" action="{{ url_for('notifications.save_preferences') }}">
+      <label>
+        <input type="checkbox" name="email_enabled" value="yes" {% if email_enabled %}checked{% endif %}>
+        Also send me notifications by email
+      </label>
+      <button class="button" type="submit">Save</button>
+    </form>
+
+    <p class="hint">Unread: <strong>{{ unread }}</strong></p>
+
+    {% if inbox %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Subject</th><th>Message</th><th></th></tr></thead>
+          <tbody>
+            {% for item in inbox %}
+              <tr>
+                <td>{{ item.created_at }}</td>
+                <td>{% if item.is_read %}{{ item.subject }}{% else %}<strong>{{ item.subject }}</strong>{% endif %}</td>
+                <td>{{ item.message }}</td>
+                <td>
+                  {% if not item.is_read %}
+                    <form method="post" action="{{ url_for('notifications.mark_as_read', notification_id=item.notification_id) }}">
+                      <button class="button" type="submit">Mark as read</button>
+                    </form>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="message message-info" role="status">You have no notifications.</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}

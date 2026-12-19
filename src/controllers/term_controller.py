@@ -9,9 +9,11 @@ from datetime import datetime
 from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 
 from controllers.auth import get_signed_in_user, permission_required, save_audit_entry
+from controllers.notification_controller import send_event
 from models.audit_log_model import TERM_DATES_CHANGED, WINDOW_ADDED, WINDOW_REMOVED
 from models.csv_store import DataSourceError
-from models.term_model import TermModel, TermSetupError, count_earned_credits, show_time
+from models.term_model import RegistrationWindow, TermModel, TermSetupError, count_earned_credits, show_time
+from models.user_model import UserModel
 
 logger = logging.getLogger(__name__)
 
@@ -78,8 +80,29 @@ def add_registration_window():
 
     details = show_time(window.opens_at) + " to " + show_time(window.closes_at) + ", credits " + window.credit_range
     save_audit_entry(WINDOW_ADDED, "registration_window", str(window.window_id), details)
+    notify_eligible_students(window)
     flash("Registration window " + str(window.window_id) + " added.")
     return redirect(url_for("terms.show_term_settings_page"))
+
+
+def notify_eligible_students(window: RegistrationWindow) -> None:
+    """FR-18: tell every active student whose earned credits fit the new window."""
+    data_dir = current_app.config["DATA_DIR"]
+    try:
+        term = TermModel(data_dir).find_term(window.term_id)
+        values = {
+            "term": term.name,
+            "opens": show_time(window.opens_at),
+            "closes": show_time(window.closes_at),
+            "credits": window.credit_range,
+        }
+        for user in UserModel(data_dir).get_all_users():
+            if user.role_code != "STUDENT" or not user.is_active:
+                continue
+            if window.allows_credits(count_earned_credits(data_dir, user.user_id)):
+                send_event("REGISTRATION_WINDOW_ADDED", user.user_id, "window-" + str(window.window_id), values)
+    except DataSourceError:
+        logger.exception("Could not notify the students about the new window")
 
 
 @term_bp.route("/admin/terms/windows/<int:window_id>/remove", methods=["POST"])
